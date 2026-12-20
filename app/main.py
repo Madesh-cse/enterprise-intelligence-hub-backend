@@ -1,0 +1,58 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from app.core.database import engine
+from app.api.v1.endpoints.auth import router as auth_router
+from app.api.v1.endpoints.invitations import router as invitation_router
+from app.api.v1.endpoints.organizations import router as organization_router
+
+app = FastAPI(
+    title="Enterprise Intelligence Hub",
+    description="Multi-Tenant Agentic AI SaaS Platform",
+    version="1.0.0"
+)
+
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth_router,prefix="/api/v1")
+app.include_router(invitation_router, prefix="/api/v1")
+app.include_router(organization_router,prefix="/api/v1")
+@app.get("/api/health")
+async def health_check():
+    return {
+        "success": True,
+        "message": "EIH Backend is running",
+        "service": "Enterprise Intelligence Hub"
+    }
+
+
+@app.get("/api/health/database")
+def database_health_check():
+
+    try:
+        with engine.connect() as connection:
+
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "success": True,
+            "database": "PostgreSQL",
+            "message": "Database connection successful"
+        }
+
+    except Exception:
+        return {
+            "success": False,
+            "message": "Database connection failed"
+        }
