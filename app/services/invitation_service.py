@@ -164,3 +164,72 @@ def accept_invitation(db: Session,data: InvitationAccept):
     except Exception:
         db.rollback()
         raise
+    
+    
+# Reset the invitation link with the the invitation id and organization id
+def resend_invitation(db: Session,organization_id,invitation_id):
+    invitation = db.query(Invitation).filter(
+        Invitation.id == invitation_id,
+        Invitation.organization_id == organization_id
+    ).first()
+
+    if not invitation:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Invitation not found"
+        )
+
+    if invitation.status != "PENDING":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only pending invitations can be resent"
+        )
+
+    # Generate a new secure token
+    token = secrets.token_urlsafe(32)
+
+    # Update token hash
+    invitation.token_hash = hash_invitation_token(token)
+
+    # Reset expiration to 48 hours
+    invitation.expires_at = (
+        datetime.now(timezone.utc) + timedelta(hours=48)
+    )
+
+    try:
+        db.commit()
+        db.refresh(invitation)
+
+    except Exception:
+        db.rollback()
+        raise
+
+    return invitation, token
+
+
+# Revoke a invitation service
+def revoke_invitation(db: Session,organization_id, invitation_id):
+    invitation = db.query(Invitation).filter(
+        Invitation.id == invitation_id,
+        Invitation.organization_id == organization_id
+    ).first()
+    if not invitation:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Invitation not found"
+        )
+    if invitation.status != "PENDING":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only pending invitations can be revoked"
+        )
+
+    try:
+        invitation.status = "REVOKED"
+        db.commit()
+        db.refresh(invitation)
+
+    except Exception:
+        db.rollback()
+        raise
+    return invitation
