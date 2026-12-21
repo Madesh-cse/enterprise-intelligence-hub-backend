@@ -41,3 +41,7 @@ class Organization(Base, TimestampMixin):
        back_populates="organization",
        cascade="all, delete-orphan"
     )
+    knowledge_bases: Mapped[list["KnowledgeBase"]] = relationship(
+      back_populates="organization",
+      cascade="all, delete-orphan"
+    )

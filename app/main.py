@@ -5,6 +5,7 @@ from app.core.database import engine
 from app.api.v1.endpoints.auth import router as auth_router
 from app.api.v1.endpoints.invitations import router as invitation_router
 from app.api.v1.endpoints.organizations import router as organization_router
+from app.api.v1.endpoints.knowledge_bases import router as knowledge_bases
 
 app = FastAPI(
     title="Enterprise Intelligence Hub",
@@ -12,11 +13,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-origins = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
-
+origins = ["http://localhost:3000","http://127.0.0.1:3000",]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -28,6 +25,7 @@ app.add_middleware(
 app.include_router(auth_router,prefix="/api/v1")
 app.include_router(invitation_router, prefix="/api/v1")
 app.include_router(organization_router,prefix="/api/v1")
+app.include_router(knowledge_bases,prefix="/api/v1")
 @app.get("/api/health")
 async def health_check():
     return {
