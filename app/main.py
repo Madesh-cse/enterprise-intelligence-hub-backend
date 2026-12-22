@@ -6,6 +6,7 @@ from app.api.v1.endpoints.auth import router as auth_router
 from app.api.v1.endpoints.invitations import router as invitation_router
 from app.api.v1.endpoints.organizations import router as organization_router
 from app.api.v1.endpoints.knowledge_bases import router as knowledge_bases
+from app.api.v1.endpoints.documents import router as documents_router
 
 app = FastAPI(
     title="Enterprise Intelligence Hub",
@@ -26,6 +27,7 @@ app.include_router(auth_router,prefix="/api/v1")
 app.include_router(invitation_router, prefix="/api/v1")
 app.include_router(organization_router,prefix="/api/v1")
 app.include_router(knowledge_bases,prefix="/api/v1")
+app.include_router(documents_router,prefix="/api/v1")
 @app.get("/api/health")
 async def health_check():
     return {

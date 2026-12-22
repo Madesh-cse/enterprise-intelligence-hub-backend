@@ -40,3 +40,4 @@ class KnowledgeBase(Base, TimestampMixin):
     )
     # Organization Relationship
     organization: Mapped["Organization"] = relationship(back_populates="knowledge_bases")
+    documents: Mapped[list["Document"]] = relationship("Document",back_populates="knowledge_base",cascade="all, delete-orphan",)
