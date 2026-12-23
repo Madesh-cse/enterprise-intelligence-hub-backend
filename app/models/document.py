@@ -1,5 +1,5 @@
 import uuid
-from sqlalchemy import (String,Integer,ForeignKey,UniqueConstraint,)
+from sqlalchemy import (String,Integer,ForeignKey,UniqueConstraint,Text)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
@@ -40,6 +40,7 @@ class Document(Base, TimestampMixin):
     mime_type: Mapped[str] = mapped_column(String(100),nullable=False,)
     file_size: Mapped[int] = mapped_column( Integer, nullable=False,)
     status: Mapped[str] = mapped_column(String(20),nullable=False,default="UPLOADED",)
+    extracted_text: Mapped[str | None] = mapped_column(Text,nullable=True,)
     # Relationships
     knowledge_base = relationship("KnowledgeBase",back_populates="documents",)
     organization = relationship("Organization")
