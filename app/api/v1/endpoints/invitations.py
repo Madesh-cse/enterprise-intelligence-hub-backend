@@ -6,7 +6,7 @@ from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.models.membership import Membership
 from app.schemas.invitation import (InvitationCreate,InvitationResponse,InvitationAccept,InvitationListResponse)
-from app.services.invitation_service import create_invitation,accept_invitation,resend_invitation,revoke_invitation
+from app.services.auth.invitation_service import create_invitation,accept_invitation,resend_invitation,revoke_invitation
 from app.models.invitation import Invitation
 
 

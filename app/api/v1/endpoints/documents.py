@@ -9,7 +9,7 @@ from io import BytesIO
 from urllib.parse import quote
 from fastapi.responses import StreamingResponse
 from app.schemas.document import DocumentListResponse
-from app.services.document_service import upload_document,get_documents,get_document_file,get_document_by_id,delete_document
+from app.services.document.document_service import upload_document,get_documents,get_document_file,get_document_by_id,delete_document
 
 
 router = APIRouter(

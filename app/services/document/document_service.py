@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.models.knowledge_base import KnowledgeBase
 from app.core.storage import storage
-from app.services.document_processing_service import process_document
+from app.services.document.document_processing_service import process_document
 
 
 MAX_FILE_SIZE = 10 * 1024 * 1024

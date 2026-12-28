@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from app.dependencies.database import get_db
 from app.schemas.auth import (RegisterRequest,LoginRequest,AuthResponse)
-from app.services.auth_service import (create_organization,login_user)
+from app.services.auth.auth_service import (create_organization,login_user)
 from app.core.jwt import create_access_token
 from app.dependencies.auth import get_current_user
 from app.schemas.auth import UserResponse

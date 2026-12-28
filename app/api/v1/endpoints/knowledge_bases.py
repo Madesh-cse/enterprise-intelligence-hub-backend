@@ -8,7 +8,7 @@ from app.models.user import User
 from app.models.membership import Membership
 
 from app.schemas.knowledge_base import (KnowledgeBaseCreate,KnowledgeBaseUpdate,KnowledgeBaseResponse,KnowledgeBaseListResponse)
-from app.services.knowledge_base_service import (
+from app.services.knowledge_base.knowledge_base_service import (
     create_knowledge_base,
     get_knowledge_bases,
     get_knowledge_base_by_id,

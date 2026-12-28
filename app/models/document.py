@@ -45,3 +45,4 @@ class Document(Base, TimestampMixin):
     knowledge_base = relationship("KnowledgeBase",back_populates="documents",)
     organization = relationship("Organization")
     uploader = relationship("User")
+    chunks = relationship("DocumentChunk", back_populates="document", cascade="all, delete-orphan",)

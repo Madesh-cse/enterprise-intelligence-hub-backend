@@ -7,7 +7,7 @@ from app.models.user import User
 from app.models.membership import Membership
 from fastapi import HTTPException, status
 from app.schemas.organization import UpdateMemberRole
-from app.services.organization_service import update_member_role,suspend_member,activate_member,remove_member
+from app.services.organization.organization_service import update_member_role,suspend_member,activate_member,remove_member
 
 router = APIRouter(
     prefix="/organizations",
