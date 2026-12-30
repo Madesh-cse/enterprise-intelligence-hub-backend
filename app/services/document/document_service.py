@@ -7,6 +7,7 @@ from app.models.document import Document
 from app.models.knowledge_base import KnowledgeBase
 from app.core.storage import storage
 from app.services.document.document_processing_service import process_document
+from app.services.rag.vector_storage_service import delete_document_vectors
 
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
@@ -184,25 +185,28 @@ def delete_document(db: Session,document_id: UUID,knowledge_base_id: UUID,organi
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Document not found.",
         )
+    storage_key = document.storage_key
 
     # Delete file from storage
     try:
-        storage.delete_file(document.storage_key)
+       delete_document_vectors(organization_id=organization_id, document_id=document.id,)
+       db.delete(document)
+       db.commit()
 
-    except Exception:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unable to delete document from storage.",
-        )
-
-    #Delete metadata from PostgreSQL
-    try:
-        db.delete(document)
-        db.commit()
-    except Exception:
+    except Exception as Error:
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unable to delete document metadata.",
-        )
+            detail="Unable to delete document and its associated data.",
+        ) from Error
+
+    # Delete the original file after database deletion.
+    try:
+        storage.delete_file(storage_key)
+    except Exception as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=("Document metadata and vectors were deleted, "
+                "but the original file could not be deleted."),
+        ) from error
 

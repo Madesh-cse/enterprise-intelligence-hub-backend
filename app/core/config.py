@@ -17,5 +17,6 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore"
     )
+    RAG_MAX_COSINE_DISTANCE: float = 0.65
 
 settings = Settings()
