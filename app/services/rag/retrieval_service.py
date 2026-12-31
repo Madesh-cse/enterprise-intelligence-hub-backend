@@ -1,11 +1,12 @@
 from uuid import UUID
 from app.services.rag.semantic_search_service import semantic_search
 
-def retrieve_context( query: str, organization_id: UUID, knowledge_base_id: UUID, top_k: int = 5,) -> dict:
+def retrieve_context( query: str, organization_id: UUID, knowledge_base_id: UUID, top_k: int = 5,document_id: UUID | None = None,) -> dict:
     results = semantic_search(
         query=query,
         organization_id=organization_id,
         knowledge_base_id=knowledge_base_id,
+        document_id=document_id,
         top_k=top_k,
     )
     sources = []

@@ -39,22 +39,15 @@ Adapt the structure and length to the question.
 """
 
 
-def generate_rag_answer(
-    query: str,
-    organization_id: UUID,
-    knowledge_base_id: UUID,
-    top_k: int = 5,
-) -> dict:
-
+def generate_rag_answer(query: str,  organization_id: UUID,  knowledge_base_id: UUID,  top_k: int = 5,document_id: UUID | None = None,) -> dict:
     retrieval_result = retrieve_context(
         query=query,
         organization_id=organization_id,
         knowledge_base_id=knowledge_base_id,
         top_k=top_k,
+        document_id=document_id,
     )
-
     sources = retrieval_result["sources"]
-
     if not sources:
         return {
             "question": query,
